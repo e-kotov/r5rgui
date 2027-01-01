@@ -17,18 +17,30 @@ jobs:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     permissions:
       contents: write
+      pull-requests: read
     steps:
+      - name: Only run on pull requests from this repository
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.issue.pull_request.url }}
+        run: |
+          head_repo=$(gh api "$PR_URL" --jq '.head.repo.full_name')
+          if [ "$head_repo" != "$GITHUB_REPOSITORY" ]; then
+            echo "::error::This command has write access, so it does not run on pull requests from other repositories."
+            exit 1
+          fi
+
       - uses: actions/checkout@v4
 
-      - uses: r-lib/actions/pr-fetch@v2
+      - uses: r-lib/actions/pr-fetch@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: r-lib/actions/setup-r@v2
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           use-public-rspm: true
 
-      - uses: r-lib/actions/setup-r-dependencies@v2
+      - uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           extra-packages: any::roxygen2
           needs: pr-document
@@ -44,7 +56,7 @@ jobs:
           git add man/\* NAMESPACE
           git commit -m 'Document'
 
-      - uses: r-lib/actions/pr-push@v2
+      - uses: r-lib/actions/pr-push@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -56,14 +68,26 @@ jobs:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     permissions:
       contents: write
+      pull-requests: read
     steps:
+      - name: Only run on pull requests from this repository
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.issue.pull_request.url }}
+        run: |
+          head_repo=$(gh api "$PR_URL" --jq '.head.repo.full_name')
+          if [ "$head_repo" != "$GITHUB_REPOSITORY" ]; then
+            echo "::error::This command has write access, so it does not run on pull requests from other repositories."
+            exit 1
+          fi
+
       - uses: actions/checkout@v4
 
-      - uses: r-lib/actions/pr-fetch@v2
+      - uses: r-lib/actions/pr-fetch@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: r-lib/actions/setup-r@v2
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
 
       - name: Install dependencies
         run: install.packages("styler")
@@ -80,6 +104,6 @@ jobs:
           git add \*.R
           git commit -m 'Style'
 
-      - uses: r-lib/actions/pr-push@v2
+      - uses: r-lib/actions/pr-push@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
