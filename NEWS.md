@@ -1,5 +1,7 @@
 # r5rgui (development version)
 
+* `r5rgui` now requires `r5r` 2.2.0 or newer. On Windows, older versions can return an empty network without an error, and the app then fails to start.
+
 # r5rgui 0.2.0
 
 * **New Compare Mode**: Added a toggle to switch between Normal and Compare modes, allowing users to compare two routes side-by-side with independent settings.
