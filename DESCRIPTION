@@ -14,7 +14,7 @@ BugReports: https://github.com/e-kotov/r5rgui/issues
 Imports:
     DT,
     mapgl,
-    r5r,
+    r5r (>= 2.2.0),
     sf,
     shiny
 Suggests: 
