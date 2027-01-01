@@ -11,7 +11,7 @@ Source:
 [`inst/CITATION`](https://github.com/e-kotov/r5rgui/blob/main/inst/CITATION)
 
 Kotov E (2025). *Graphical user interface for 'r5r' router*.
-[doi:10.32614/CRAN.package.r5rgui](https://doi.org/10.32614/CRAN.package.r5rgui),
+[doi:10.32614/CRAN.package.r5rgui](https://doi.org/10.32614/CRAN.package.r5rgui).
 <https://github.com/e-kotov/r5rgui>.
 
     @Manual{r5rgui,

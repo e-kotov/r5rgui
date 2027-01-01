@@ -50,10 +50,10 @@ r5r_gui(
 
   A character vector specifying the initial transport modes. This is
   passed directly to the `mode` argument in
-  [detailed_itineraries()](https://ipeagit.github.io/r5r/reference/detailed_itineraries.html)
+  [detailed_itineraries()](https://ipea.github.io/r5r/reference/detailed_itineraries.html)
   (and other functions of
-  [`r5r`](https://ipeagit.github.io/r5r/reference/r5r.html)). Defaults
-  to `c("WALK", "TRANSIT")`.
+  [`r5r`](https://ipea.github.io/r5r/reference/r5r.html)). Defaults to
+  `c("WALK", "TRANSIT")`.
 
 - basemaps:
 

@@ -28,7 +28,7 @@ This function does not return a value; it launches a Shiny application.
 
 The function first locates the sample data within the `r5r` package,
 then calls
-[`r5r::setup_r5()`](https://ipeagit.github.io/r5r/reference/setup_r5.html)
+[`r5r::setup_r5()`](https://ipea.github.io/r5r/reference/setup_r5.html)
 to build the routing core. Finally, it launches the Shiny app by calling
 [`r5r_gui()`](http://www.ekotov.pro/r5rgui/reference/r5r_gui.md) with
 these pre-configured objects. Please note that `r5r` may need to

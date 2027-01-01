@@ -13,12 +13,14 @@ e.g. for troubleshooting routing problems.
 Get it from CRAN:
 
 ``` r
+
 install.packages("r5rgui")
 ```
 
 Or get the latest development version from `R-Universe`:
 
 ``` r
+
 install.packages(
   "r5rgui",
   repos = c("https://e-kotov.r-universe.dev", "https://cloud.r-project.org")
@@ -30,6 +32,7 @@ You can also install the development version of
 [GitHub](https://github.com/e-kotov/r5rgui) with:
 
 ``` r
+
 # install.packages("pak")
 pak::pak("e-kotov/r5rgui")
 ```
@@ -37,6 +40,7 @@ pak::pak("e-kotov/r5rgui")
 Also setup Java as as you would for r5r package:
 
 ``` r
+
 # install.packages('rJavaEnv') # if not installed yet
 
 # install and use Java 21 in current session
@@ -48,6 +52,7 @@ rJavaEnv::use_java(21)
 This is a basic example which shows you how to solve a common problem:
 
 ``` r
+
 library(r5rgui)
 r5r_gui_demo()
 ```
@@ -60,6 +65,7 @@ r5rgui demo
 What the demo runs internally is this simple example code:
 
 ``` r
+
 library(r5r)
 data_path <- system.file("extdata/poa", package = "r5r")
 r5r_network <- build_network(data_path = data_path, verbose = FALSE)
